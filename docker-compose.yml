@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  guardian-frontend:
+    build: .
+    container_name: guardian-isp-ui
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      - NODE_ENV=production
+      # In production, API Keys should be injected via CI/CD or Secrets Manager
+      # - API_KEY=${API_KEY} 
+    networks:
+      - guardian-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  guardian-net:
+    driver: bridge
